@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Italien pour l'école — Italiano per francofoni — IIS Gregorio Mendel</title>
+    <title>Parliamo italiano! · Parlons italien ! — IIS Gregorio Mendel</title>
     <meta name="description" content="Pagina per studenti francofoni: frasi di base, pronuncia, plurali, verbi e lessico della scuola agraria.">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -37,7 +37,7 @@
                  onerror="this.outerHTML='&lt;div class=&quot;w-14 h-14 rounded-full bg-white/15 border border-white/30 flex items-center justify-center font-black text-lg shrink-0&quot;&gt;GM&lt;/div&gt;'">
             <div>
                 <div class="text-[11px] uppercase tracking-widest text-white/80 font-semibold">IIS Gregorio Mendel · Villa Cortese (MI)</div>
-                <h1 class="text-xl sm:text-2xl font-bold leading-tight">Italiano per la scuola — en français</h1>
+                <h1 class="text-xl sm:text-2xl font-bold leading-tight">Parliamo italiano ! · Parlons italien !</h1>
             </div>
         </div>
     </div>
@@ -57,6 +57,7 @@
         <a href="#scuola" class="px-3 py-1.5 rounded-full bg-mendel-50 text-mendel-800 font-semibold hover:bg-mendel-100">Vocabulaire école <span class="font-normal text-slate-500">· Lessico scuola</span></a>
         <a href="#agraria" class="px-3 py-1.5 rounded-full bg-mendel-50 text-mendel-800 font-semibold hover:bg-mendel-100">École agricole <span class="font-normal text-slate-500">· Scuola agraria</span></a>
         <a href="#urgenze" class="px-3 py-1.5 rounded-full bg-mendel-50 text-mendel-800 font-semibold hover:bg-mendel-100">Urgences <span class="font-normal text-slate-500">· Emergenze</span></a>
+        <a href="#esercizi" class="px-3 py-1.5 rounded-full bg-mendel-100 text-mendel-900 font-bold hover:bg-mendel-200">Exercices <span class="font-normal text-slate-600">· Esercizi</span></a>
     </div>
 </nav>
 
@@ -370,6 +371,20 @@
             <p class="lead text-red-950"><strong>Numéro d'urgence unique en Italie : 112</strong> (police, pompiers, ambulance). C'est gratuit.<span class="block text-slate-500 text-[15px] mt-1">Numero unico di emergenza in Italia: <strong>112</strong> (polizia, vigili del fuoco, ambulanza). È gratuito.</span></p>
         </div>
         <div id="list-urgenze" class="grid md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- ESERCIZI -->
+    <section id="esercizi">
+        <h3 class="text-2xl font-bold text-mendel-900 mb-2 flex items-center gap-2"><i data-lucide="pencil" class="w-6 h-6 text-mendel-700"></i> 13. Exercices à la maison <span class="text-slate-500 font-medium text-base">/ Esercizi per casa</span></h3>
+        <p class="text-slate-600 mb-3">20 exercices <strong>facultatifs</strong> pour s'entraîner à la maison, en 3 niveaux. Écris tes réponses, puis clique sur <strong>Vérifier</strong>. Le bouton <strong>Solution</strong> montre les réponses et une petite explication. Les accents ne sont pas obligatoires.
+            <span class="block text-slate-500 text-[15px] mt-1">20 esercizi <strong>facoltativi</strong> da fare a casa, in 3 livelli. Scrivi le risposte e premi « Vérifier / Verifica »; « Solution / Soluzione » mostra le risposte con una breve spiegazione. Gli accenti non sono obbligatori.</span></p>
+        <div class="flex flex-wrap gap-3 mb-6">
+            <span class="inline-block px-3 py-1 rounded-full text-sm font-semibold bg-emerald-100 text-emerald-900">Niveau 1 · Livello 1 : exercices 1-8</span>
+            <span class="inline-block px-3 py-1 rounded-full text-sm font-semibold bg-amber-100 text-amber-900">Niveau 2 · Livello 2 : exercices 9-16</span>
+            <span class="inline-block px-3 py-1 rounded-full text-sm font-semibold bg-orange-100 text-orange-900">Niveau 3 · Livello 3 : exercices 17-20</span>
+            <button type="button" onclick="window.print()" class="ml-auto inline-flex items-center gap-2 bg-mendel-700 hover:bg-mendel-800 text-white font-semibold px-4 py-1.5 rounded-lg text-sm">Imprimer / Stampa</button>
+        </div>
+        <div id="ex-list" class="space-y-6"></div>
     </section>
 
     <div class="bg-mendel-700/5 border-l-4 border-mendel-700 rounded-r-xl p-6">
@@ -733,6 +748,184 @@ fillList('list-ore', ore);
 fillList('v-oggetti', oggetti); fillList('v-luoghi', luoghiV); fillList('v-persone', persone); fillList('v-materie', materie); fillList('v-vita', vita);
 fillList('a-piante', piante); fillList('a-colture', colture); fillList('a-animali', animali); fillList('a-attrezzi', attrezzi); fillList('a-lavori', lavori); fillList('a-sicurezza', sicurezza); fillList('a-frasi', frasiAgr);
 fillList('list-urgenze', urgenze);
+
+
+/* ---------- ESERCIZI ---------- */
+const EX_LEVELS = {
+  1:{t:'Niveau 1 · Livello 1 — Débutant / Principiante', c:'bg-emerald-100 text-emerald-900'},
+  2:{t:'Niveau 2 · Livello 2 — Intermédiaire / Intermedio', c:'bg-amber-100 text-amber-900'},
+  3:{t:'Niveau 3 · Livello 3 — Avancé / Avanzato', c:'bg-orange-100 text-orange-900'}
+};
+const EX = [
+ {l:1, type:'match', fr:"Associe chaque mot italien à sa traduction française.", it:"Abbina ogni parola italiana alla traduzione francese.",
+  opts:["le stylo","le livre","la chaise","le sac à dos","le cahier"],
+  items:[{q:"la penna",a:0},{q:"il libro",a:1},{q:"la sedia",a:2},{q:"lo zaino",a:3},{q:"il quaderno",a:4}],
+  ex:["Vocabulaire de base de l'école.","Lessico di base della scuola."]},
+ {l:1, type:'fill', fr:"Écris l'article défini : il, lo, la ou l'.", it:"Scrivi l'articolo determinativo: il, lo, la o l'.",
+  items:[{q:"___ libro",a:["il"]},{q:"___ zaino",a:["lo"]},{q:"___ penna",a:["la"]},{q:"___ amico",a:["l'"]},{q:"___ studente",a:["lo"]},{q:"___ aula",a:["l'"]}],
+  ex:["« lo » devant z ou s+consonne ; « l' » devant une voyelle ; « il » et « la » devant une consonne.","« lo » davanti a z o s+consonante; « l' » davanti a vocale; « il » e « la » davanti a consonante."]},
+ {l:1, type:'select', fr:"Choisis la bonne réponse.", it:"Scegli la risposta giusta.",
+  items:[{q:"Come ti chiami?",o:["Mi chiamo Awa.","Sto bene, grazie.","Ho quindici anni."],a:0},{q:"Come stai?",o:["Mi chiamo Awa.","Sto bene, grazie.","Sono del Senegal."],a:1},{q:"Grazie!",o:["Prego!","Arrivederci!","Mi dispiace."],a:0},{q:"Piacere!",o:["Prego.","Piacere!","Scusa."],a:1}],
+  ex:["Salutations et présentations de base.","Saluti e presentazioni di base."]},
+ {l:1, type:'tf', fr:"Vrai ou faux ? (prononciation)", it:"Vero o falso? (pronuncia)",
+  items:[{q:"La lettera h in italiano è muta (ho, hai).",a:true},{q:"« ciao » si legge « kiao ».",a:false,w:["Faux : « ciao » = tchao.","Falso: « ciao » = tchao."]},{q:"« gli » (famiglia) si legge come « ill » dans « fille ».",a:true},{q:"« che » (chi, che) si legge « tché ».",a:false,w:["Faux : « che » = ké (ch + e = k).","Falso: « che » = ké (ch + e = k)."]},{q:"La « z » di pizza si legge « ts ».",a:true},{q:"In italiano la « e » finale è muta come in francese.",a:false,w:["Faux : on prononce toutes les voyelles finales.","Falso: si pronunciano tutte le vocali finali."]}],
+  ex:["Revois la section « Prononciation ».","Rivedi la sezione « Prononciation »."]},
+ {l:1, type:'translate', fr:"Traduis en italien.", it:"Traduci in italiano.",
+  items:[{q:"Merci",a:["grazie"]},{q:"Je ne comprends pas",a:["non capisco"]},{q:"Où sont les toilettes ?",a:["dov'è il bagno","dove il bagno","dove e il bagno"]},{q:"Bonjour",a:["buongiorno"]}],
+  ex:["Phrases les plus utiles en classe.","Le frasi più utili in classe."]},
+ {l:1, type:'fill', fr:"Complète avec le verbe ESSERE (être).", it:"Completa con il verbo ESSERE.",
+  items:[{q:"Io ___ senegalese.",a:["sono"]},{q:"Tu ___ a scuola.",a:["sei"]},{q:"Lei ___ la professoressa.",a:["è","e"]},{q:"Noi ___ in classe.",a:["siamo"]},{q:"Voi ___ studenti.",a:["siete"]},{q:"Loro ___ amici.",a:["sono"]}],
+  ex:["io sono, tu sei, lui/lei è, noi siamo, voi siete, loro sono.","io sono, tu sei, lui/lei è, noi siamo, voi siete, loro sono."]},
+ {l:1, type:'fill', fr:"Complète avec le verbe AVERE (avoir).", it:"Completa con il verbo AVERE.",
+  items:[{q:"Io ___ una penna.",a:["ho"]},{q:"Tu ___ fame?",a:["hai"]},{q:"Lei ___ un libro.",a:["ha"]},{q:"Noi ___ la verifica.",a:["abbiamo"]},{q:"Voi ___ sete?",a:["avete"]},{q:"Loro ___ due quaderni.",a:["hanno"]}],
+  ex:["io ho, tu hai, lui/lei ha, noi abbiamo, voi avete, loro hanno. Le « h » est muet.","io ho, tu hai, lui/lei ha, noi abbiamo, voi avete, loro hanno. La « h » è muta."]},
+ {l:1, type:'fill', fr:"Écris le nombre en lettres, en italien.", it:"Scrivi il numero in lettere, in italiano.",
+  items:[{q:"3 = ___",a:["tre"]},{q:"8 = ___",a:["otto"]},{q:"12 = ___",a:["dodici"]},{q:"15 = ___",a:["quindici"]},{q:"20 = ___",a:["venti"]},{q:"100 = ___",a:["cento"]}],
+  ex:["Revois la section « Nombres et temps ».","Rivedi la sezione « Nombres et temps »."]},
+
+ {l:2, type:'fill', fr:"Écris le pluriel (avec l'article).", it:"Scrivi il plurale (con l'articolo).",
+  items:[{q:"il libro → ___",a:["i libri"]},{q:"la penna → ___",a:["le penne"]},{q:"lo studente → ___",a:["gli studenti"]},{q:"l'amica → ___",a:["le amiche"]},{q:"la lezione → ___",a:["le lezioni"]},{q:"il lago → ___",a:["i laghi"]}],
+  ex:["-o → -i ; -a → -e ; -e → -i ; -ca → -che ; -go → -ghi.","-o → -i; -a → -e; -e → -i; -ca → -che; -go → -ghi."]},
+ {l:2, type:'select', fr:"Choisis la bonne fin de mot (-o, -a ou -e).", it:"Scegli la finale giusta (-o, -a o -e).",
+  opts:["-o","-a","-e"],
+  items:[{q:"La ragazza è content__.",a:1},{q:"Il ragazzo è stanc__.",a:0},{q:"Io (une fille) sono nuov__ in questa scuola.",a:1},{q:"Mario è il mio compagn__.",a:0},{q:"Sofia è la mia compagn__.",a:1},{q:"Il cane è grand__.",a:2}],
+  ex:["Garçon : -o ; fille : -a ; les adjectifs en -e (grande) ne changent pas au singulier.","Maschile: -o; femminile: -a; gli aggettivi in -e (grande) non cambiano al singolare."]},
+ {l:2, type:'fill', fr:"Conjugue les verbes en -ARE au présent.", it:"Coniuga i verbi in -ARE al presente.",
+  items:[{q:"Io ___ (parlare) francese.",a:["parlo"]},{q:"Tu ___ (studiare) italiano.",a:["studi"]},{q:"Lei ___ (ascoltare) la musica.",a:["ascolta"]},{q:"Noi ___ (mangiare) a mensa.",a:["mangiamo"]},{q:"Voi ___ (abitare) a Milano.",a:["abitate"]},{q:"Loro ___ (lavorare) in serra.",a:["lavorano"]}],
+  ex:["-o, -i, -a, -iamo, -ate, -ano.","-o, -i, -a, -iamo, -ate, -ano."]},
+ {l:2, type:'fill', fr:"Conjugue les verbes en -ERE et -IRE au présent.", it:"Coniuga i verbi in -ERE e -IRE al presente.",
+  items:[{q:"Io ___ (scrivere) il nome.",a:["scrivo"]},{q:"Tu ___ (leggere) il libro.",a:["leggi"]},{q:"Lui ___ (dormire) poco.",a:["dorme"]},{q:"Noi ___ (capire) la lezione.",a:["capiamo"]},{q:"Loro ___ (finire) il lavoro.",a:["finiscono"]},{q:"Voi ___ (prendere) il quaderno.",a:["prendete"]}],
+  ex:["Attention : capire et finire font -isc- (capisco, finiscono).","Attenzione: capire e finire hanno -isc- (capisco, finiscono)."]},
+ {l:2, type:'translate', fr:"Remets les mots dans l'ordre pour faire une phrase.", it:"Rimetti le parole in ordine per fare una frase.",
+  items:[{q:"scuola / a / vado",a:["vado a scuola"]},{q:"italiano / io / studio",a:["io studio italiano","studio italiano"]},{q:"andare / posso / in bagno",a:["posso andare in bagno"]},{q:"la penna / non / ho",a:["non ho la penna"]},{q:"capisco / non / la domanda",a:["non capisco la domanda"]}],
+  ex:["Ordre : sujet (souvent omis) + verbe + complément. « Non » avant le verbe.","Ordine: soggetto (spesso omesso) + verbo + complemento. « Non » prima del verbo."]},
+ {l:2, type:'select', fr:"Quelle phrase dis-tu dans cette situation ?", it:"Quale frase dici in questa situazione?",
+  items:[{q:"Tu n'as pas compris. / Non hai capito.",o:["Capisco.","Non capisco.","Arrivederci."],a:1},{q:"Tu veux sortir de la classe. / Vuoi uscire dall'aula.",o:["Posso uscire?","Posso entrare?","Come stai?"],a:0},{q:"Tu cherches la cantine. / Cerchi la mensa.",o:["Dov'è la mensa?","Come ti chiami?","Che ore sono?"],a:0},{q:"Tu ne sais pas écrire un mot. / Non sai come si scrive una parola.",o:["Come si scrive?","Piacere!","A domani!"],a:0},{q:"Tu veux que le professeur parle plus lentement. / Vuoi che il professore parli più piano.",o:["Più piano, per favore.","Grazie mille.","Buonanotte."],a:0},{q:"Tu es en retard. / Sei in ritardo.",o:["Sono in ritardo.","Sono contento.","Ho sete."],a:0}],
+  ex:["Revois la section « En classe ».","Rivedi la sezione « En classe »."]},
+ {l:2, type:'select', fr:"Faux amis : choisis le vrai sens du mot italien.", it:"Falsi amici: scegli il vero significato della parola italiana.",
+  items:[{q:"camera",o:["chambre","caméra","cave"],a:0},{q:"cantina",o:["cantine (de l'école)","cave","cuisine"],a:1},{q:"pelle",o:["pelle (outil)","peau","pelouse"],a:1},{q:"parenti",o:["parents (père et mère)","membres de la famille","voisins"],a:1},{q:"morbido",o:["morbide","doux, mou","dur"],a:1},{q:"salire",o:["monter","salir","sortir"],a:0}],
+  ex:["Ce sont des faux amis : le mot ressemble au français mais le sens est différent.","Sono falsi amici: la parola somiglia al francese ma il significato è diverso."]},
+ {l:2, type:'fill', fr:"Complète avec le verbe irrégulier qui convient.", it:"Completa con il verbo irregolare giusto.",
+  items:[{q:"Io ___ a scuola. (andare)",a:["vado"]},{q:"Tu ___ i compiti. (fare)",a:["fai"]},{q:"Lei ___ bene. (stare)",a:["sta"]},{q:"Noi ___ uscire? (potere)",a:["possiamo"]},{q:"Io ___ imparare. (volere)",a:["voglio"]},{q:"Loro ___ studiare. (dovere)",a:["devono"]}],
+  ex:["Ces verbes sont irréguliers : il faut les apprendre par cœur (voir la section « Verbes »).","Questi verbi sono irregolari: vanno imparati a memoria (vedi la sezione « Verbes »)."]},
+
+ {l:3, type:'fill', fr:"Mets le verbe au « passato prossimo » (passé composé).", it:"Metti il verbo al passato prossimo.",
+  items:[{q:"Ieri io ___ (mangiare) la pizza.",a:["ho mangiato"]},{q:"Oggi tu ___ (capire) la lezione.",a:["hai capito"]},{q:"Lei ___ (scrivere) il nome.",a:["ha scritto"]},{q:"Noi ___ (fare) i compiti.",a:["abbiamo fatto"]},{q:"Io (une fille) ___ (andare) a scuola.",a:["sono andata"]},{q:"Loro (garçons) ___ (arrivare) tardi.",a:["sono arrivati"]}],
+  ex:["avere/essere + participe. Avec essere, le participe s'accorde : andato / andata / andati / andate.","avere/essere + participio. Con essere il participio concorda: andato / andata / andati / andate."]},
+ {l:3, type:'match', fr:"Vocabulaire agricole : associe chaque mot italien à sa traduction.", it:"Lessico agrario: abbina ogni parola italiana alla traduzione.",
+  opts:["la serre","le tracteur","la bêche","la récolte","les gants","l'abeille"],
+  items:[{q:"la serra",a:0},{q:"il trattore",a:1},{q:"la vanga",a:2},{q:"il raccolto",a:3},{q:"i guanti",a:4},{q:"l'ape",a:5}],
+  ex:["Revois la section « École agricole ».","Rivedi la sezione « École agricole »."]},
+ {l:3, type:'translate', fr:"Traduis en italien (phrases plus longues).", it:"Traduci in italiano (frasi più lunghe).",
+  items:[{q:"Puis-je aller aux toilettes, s'il vous plaît ?",a:["posso andare in bagno per favore","posso andare in bagno"]},{q:"Je ne sais pas utiliser cet outil.",a:["non so usare questo attrezzo","non so usare questo strumento"]},{q:"J'ai oublié les devoirs.",a:["ho dimenticato i compiti"]},{q:"À quelle heure finit le cours ?",a:["a che ora finisce la lezione"]},{q:"Pouvez-vous répéter, s'il vous plaît ?",a:["puo ripetere per favore","puoi ripetere per favore","potete ripetere per favore","può ripetere per favore"]}],
+  ex:["Utilise « Posso… ? » pour demander la permission et « Non… » avant le verbe pour nier.","Usa « Posso… ? » per chiedere il permesso e « Non… » prima del verbo per negare."]},
+ {l:3, type:'free', fr:"Présente-toi en 5 phrases (nom, âge, pays, langues, ce que tu étudies). Écris ici, puis clique sur Solution pour voir un modèle.", it:"Presentati con 5 frasi (nome, età, paese, lingue, cosa studi). Scrivi qui, poi premi « Solution » per vedere un modello.",
+  model:"Mi chiamo Awa. Ho sedici anni. Sono del Senegal. Parlo francese e wolof. Studio italiano alla scuola Mendel.",
+  check:["Nom / Nome : « Mi chiamo… »","Âge / Età : « Ho … anni »","Pays / Paese : « Sono del Senegal / Vengo dal Senegal »","Langues / Lingue : « Parlo francese… »","Études / Studi : « Studio… »"],
+  ex:["Il n'y a pas de correction automatique : compare avec le modèle et la liste.","Non c'è correzione automatica: confronta con il modello e con la lista."]}
+];
+function exNorm(s){ return String(s||'').toLowerCase().replace(/[’`]/g,"'").normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/'/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
+function exItemHTML(e, i, it, type, opts){
+  const id='ex'+e+'_'+i;
+  if(type==='fill'){
+    const parts=it.q.split('___');
+    return `<span>${esc(parts[0])}</span><input id="${id}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" class="mx-1 w-32 border-b-2 border-mendel-700 bg-slate-50 px-2 py-1 text-base focus:outline-none"><span>${esc(parts[1]||'')}</span>`;
+  }
+  if(type==='translate'){
+    return `<div class="font-semibold text-slate-800 mb-1">${esc(it.q)}</div><input id="${id}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-base focus:border-mendel-700" placeholder="…">`;
+  }
+  if(type==='select'||type==='match'){
+    const o=it.o||opts;
+    return `<span class="font-semibold text-slate-800">${esc(it.q)}</span> <select id="${id}" class="ml-2 border border-slate-300 rounded-lg px-2 py-1 text-base bg-white"><option value="">—</option>${o.map((x,k)=>`<option value="${k}">${esc(x)}</option>`).join('')}</select>`;
+  }
+  if(type==='tf'){
+    return `<span class="text-slate-800">${esc(it.q)}</span> <label class="ml-3 inline-flex items-center gap-1"><input type="radio" name="${id}" value="1"> Vrai / Vero</label> <label class="ml-3 inline-flex items-center gap-1"><input type="radio" name="${id}" value="0"> Faux / Falso</label>`;
+  }
+  return '';
+}
+function renderExercises(){
+  const box=document.getElementById('ex-list'); if(!box) return;
+  let html='', lastL=0;
+  EX.forEach((x,e)=>{
+    if(x.l!==lastL){ lastL=x.l; html+=`<div class="pt-2"><span class="inline-block px-3 py-1 rounded-full text-sm font-bold ${EX_LEVELS[x.l].c}">${EX_LEVELS[x.l].t}</span></div>`; }
+    let body='';
+    if(x.type==='free'){
+      body=`<textarea id="ex${e}_free" rows="5" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-base focus:border-mendel-700" placeholder="Mi chiamo…"></textarea>`;
+    } else {
+      body=x.items.map((it,i)=>`<div id="exrow${e}_${i}" class="py-2 border-b border-slate-100 last:border-0 flex flex-wrap items-center gap-1" data-i="${i}">${exItemHTML(e,i,it,x.type,x.opts)}<span class="mark ml-2 font-bold"></span><span class="sol hidden ml-2 text-[14px] text-mendel-800 font-semibold"></span></div>`).join('');
+    }
+    const checkBtn = x.type==='free' ? '' : `<button type="button" onclick="exCheck(${e})" class="bg-mendel-700 hover:bg-mendel-800 text-white font-semibold px-4 py-2 rounded-lg">Vérifier / Verifica</button>`;
+    html+=`<div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5" id="ex${e}">
+      <div class="flex items-center gap-3 mb-2"><span class="shrink-0 w-9 h-9 rounded-full bg-mendel-700 text-white font-extrabold flex items-center justify-center">${e+1}</span><div><div class="font-bold text-mendel-900">Exercice ${e+1} <span class="text-slate-500 font-medium">/ Esercizio ${e+1}</span></div></div></div>
+      <p class="text-slate-800 font-medium">${esc(x.fr)}</p><p class="text-slate-500 text-[15px] mb-3">${esc(x.it)}</p>
+      <div>${body}</div>
+      <div class="flex flex-wrap gap-2 mt-4">${checkBtn}
+        <button type="button" onclick="exSolution(${e})" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-4 py-2 rounded-lg">Solution / Soluzione</button>
+        <button type="button" onclick="exReset(${e})" class="bg-slate-500 hover:bg-slate-600 text-white font-semibold px-4 py-2 rounded-lg">Recommencer / Ricomincia</button></div>
+      <div id="exscore${e}" class="mt-3 font-bold"></div>
+      <div id="exexp${e}" class="hidden mt-3 bg-mendel-50 border-l-4 border-mendel-700 rounded-r-lg p-3 text-[15px]"></div>
+    </div>`;
+  });
+  box.innerHTML=html;
+}
+function exValue(e,i,type){
+  if(type==='tf'){ const r=document.querySelector(`input[name="ex${e}_${i}"]:checked`); return r?r.value:''; }
+  const el=document.getElementById('ex'+e+'_'+i); return el?el.value:'';
+}
+function exAnswerText(it,type,opts){
+  if(type==='fill'||type==='translate') return it.a[0];
+  if(type==='tf') return it.a ? 'Vrai / Vero' : 'Faux / Falso';
+  return (it.o||opts)[it.a];
+}
+function exCheck(e){
+  const x=EX[e]; let ok=0;
+  x.items.forEach((it,i)=>{
+    const v=exValue(e,i,x.type); let good=false;
+    if(x.type==='fill'||x.type==='translate') good = v!=='' && it.a.some(a=>exNorm(a)===exNorm(v));
+    else if(x.type==='tf') good = v!=='' && ((v==='1')===it.a);
+    else good = v!=='' && String(it.a)===v;
+    if(good) ok++;
+    const row=document.getElementById(`exrow${e}_${i}`);
+    row.querySelector('.mark').textContent = good ? '✓' : '✗';
+    row.querySelector('.mark').className = 'mark ml-2 font-bold ' + (good?'text-green-700':'text-red-600');
+  });
+  const n=x.items.length;
+  const sc=document.getElementById('exscore'+e);
+  sc.textContent = 'Score / Punteggio : '+ok+' / '+n+(ok===n?'  — Bravo ! / Bravo!':'');
+  sc.className='mt-3 font-bold '+(ok===n?'text-green-700':'text-slate-800');
+}
+function exSolution(e){
+  const x=EX[e];
+  if(x.type==='free'){
+    const exp=document.getElementById('exexp'+e);
+    exp.classList.remove('hidden');
+    exp.innerHTML=`<div class="font-bold mb-1">Modèle / Modello</div><p class="mb-2">${esc(x.model)} <button type="button" class="say ml-2 w-7 h-7 rounded-full bg-mendel-700 text-white text-xs" data-say="${encodeURIComponent(x.model)}">&#9654;</button></p><ul class="list-disc ml-5 mb-2">${x.check.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p>${esc(x.ex[0])}</p><p class="text-slate-500">${esc(x.ex[1])}</p>`;
+    return;
+  }
+  x.items.forEach((it,i)=>{
+    const row=document.getElementById(`exrow${e}_${i}`);
+    const s=row.querySelector('.sol'); s.classList.remove('hidden');
+    let txt='→ '+exAnswerText(it,x.type,x.opts);
+    if(x.type==='tf' && it.w) txt+=' ('+it.w[0]+' / '+it.w[1]+')';
+    s.textContent=txt;
+  });
+  const exp=document.getElementById('exexp'+e);
+  exp.classList.remove('hidden');
+  exp.innerHTML=`<div class="font-bold mb-1">Explication / Spiegazione</div><p>${esc(x.ex[0])}</p><p class="text-slate-500">${esc(x.ex[1])}</p>`;
+}
+function exReset(e){
+  const x=EX[e];
+  if(x.type==='free'){ document.getElementById('ex'+e+'_free').value=''; document.getElementById('exexp'+e).classList.add('hidden'); return; }
+  x.items.forEach((it,i)=>{
+    const row=document.getElementById(`exrow${e}_${i}`);
+    row.querySelector('.mark').textContent=''; const s=row.querySelector('.sol'); s.textContent=''; s.classList.add('hidden');
+    if(x.type==='tf'){ document.querySelectorAll(`input[name="ex${e}_${i}"]`).forEach(r=>r.checked=false); }
+    else { const el=document.getElementById('ex'+e+'_'+i); if(el) el.value=''; }
+  });
+  document.getElementById('exscore'+e).textContent='';
+  document.getElementById('exexp'+e).classList.add('hidden');
+}
+renderExercises();
 
 /* ---------- AUDIO ---------- */
 document.addEventListener('click', function(e){
